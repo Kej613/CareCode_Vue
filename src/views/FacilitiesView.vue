@@ -1,214 +1,214 @@
 <template>
   <UserLayout>
-      <!-- 페이지 헤더 -->
-      <div class="mb-8">
-        <div class="bg-gradient-to-r from-pink-50 to-blue-50 rounded-2xl p-8 mb-6">
-          <div class="flex items-center mb-4">
-            <div
-              class="w-12 h-12 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full flex items-center justify-center mr-4"
-            >
-              <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
-                <path
-                  fill-rule="evenodd"
-                  d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
-                  clip-rule="evenodd"
-                />
-              </svg>
-            </div>
-            <div>
-              <h1 class="text-3xl font-bold text-gray-800">육아시설 찾기</h1>
-              <p class="text-gray-600">근처 육아시설을 찾고 예약하세요</p>
-            </div>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="bg-white/80 backdrop-blur-sm rounded-lg p-4 text-center">
-              <div class="text-2xl font-bold text-pink-500 mb-1">500+</div>
-              <div class="text-sm text-gray-600">등록된 시설</div>
-            </div>
-            <div class="bg-white/80 backdrop-blur-sm rounded-lg p-4 text-center">
-              <div class="text-2xl font-bold text-blue-500 mb-1">4.8</div>
-              <div class="text-sm text-gray-600">평균 평점</div>
-            </div>
-            <div class="bg-white/80 backdrop-blur-sm rounded-lg p-4 text-center">
-              <div class="text-2xl font-bold text-purple-500 mb-1">24시간</div>
-              <div class="text-sm text-gray-600">실시간 예약</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 검색 필터 -->
-      <div class="card p-8 mb-8">
-        <div class="flex items-center mb-6">
-          <svg class="w-5 h-5 text-pink-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
-            <path
-              fill-rule="evenodd"
-              d="M3 3a1 1 0 011-1h12a1 1 0 011 1v3a1 1 0 01-.293.707L12 11.414V15a1 1 0 01-.293.707l-2 2A1 1 0 018 17v-5.586L3.293 6.707A1 1 0 013 6V3z"
-              clip-rule="evenodd"
-            />
-          </svg>
-          <h3 class="text-xl font-semibold text-gray-800">검색 조건</h3>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="space-y-2">
-            <label class="block text-sm font-medium text-gray-700 flex items-center">
-              <svg class="w-4 h-4 mr-1 text-pink-500" fill="currentColor" viewBox="0 0 20 20">
-                <path
-                  fill-rule="evenodd"
-                  d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
-                  clip-rule="evenodd"
-                />
-              </svg>
-              지역
-            </label>
-            <select v-model="filters.location" class="input-field">
-              <option value="">전체 지역</option>
-              <option value="서울">서울</option>
-              <option value="부산">부산</option>
-              <option value="대구">대구</option>
-              <option value="인천">인천</option>
-              <option value="광주">광주</option>
-              <option value="대전">대전</option>
-              <option value="울산">울산</option>
-            </select>
-          </div>
-
-          <div class="space-y-2">
-            <label class="block text-sm font-medium text-gray-700 flex items-center">
-              <svg class="w-4 h-4 mr-1 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
-                <path
-                  fill-rule="evenodd"
-                  d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
-                  clip-rule="evenodd"
-                />
-              </svg>
-              시설 유형
-            </label>
-            <select v-model="filters.type" class="input-field">
-              <option value="">전체 유형</option>
-              <option value="어린이집">어린이집</option>
-              <option value="유치원">유치원</option>
-              <option value="놀이방">놀이방</option>
-              <option value="육아지원센터">육아지원센터</option>
-            </select>
-          </div>
-
-          <div class="space-y-2">
-            <label class="block text-sm font-medium text-gray-700 flex items-center">
-              <svg class="w-4 h-4 mr-1 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                <path
-                  d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
-                />
-              </svg>
-              평점
-            </label>
-            <select v-model="filters.rating" class="input-field">
-              <option value="">전체 평점</option>
-              <option value="4.5">4.5점 이상</option>
-              <option value="4.0">4.0점 이상</option>
-              <option value="3.5">3.5점 이상</option>
-              <option value="3.0">3.0점 이상</option>
-            </select>
-          </div>
-
-          <div class="space-y-2">
-            <label class="block text-sm font-medium text-gray-700 flex items-center">
-              <svg class="w-4 h-4 mr-1 text-purple-500" fill="currentColor" viewBox="0 0 20 20">
-                <path
-                  fill-rule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
-                  clip-rule="evenodd"
-                />
-              </svg>
-              운영시간
-            </label>
-            <select v-model="filters.operatingHours" class="input-field">
-              <option value="">전체 시간</option>
-              <option value="full">종일반</option>
-              <option value="half">반일반</option>
-              <option value="extended">연장반</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="flex justify-end mt-6">
-          <button @click="resetFilters" class="btn-secondary mr-4">초기화</button>
-          <button @click="searchFacilities" class="btn-primary">검색</button>
-        </div>
-      </div>
-
-      <!-- 검색 결과 -->
-      <div class="mb-8">
-        <div class="flex items-center justify-between mb-6">
-          <h3 class="text-2xl font-bold text-gray-800">
-            검색 결과 ({{ filteredFacilities.length }}개)
-          </h3>
-          <div class="flex items-center space-x-4">
-            <select v-model="sortBy" class="input-field w-48">
-              <option value="rating">평점순</option>
-              <option value="distance">거리순</option>
-              <option value="name">이름순</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <!-- 페이지 헤더 -->
+    <div class="mb-8">
+      <div class="bg-gradient-to-r from-pink-50 to-blue-50 rounded-2xl p-8 mb-6">
+        <div class="flex items-center mb-4">
           <div
-            v-for="facility in filteredFacilities"
-            :key="facility.id"
-            class="card p-6 transform hover:scale-105 transition-all duration-200 cursor-pointer"
-            @click="showFacilityDetail(facility)"
+            class="w-12 h-12 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full flex items-center justify-center mr-4"
           >
-            <div class="relative mb-4">
-              <div
-                class="w-full h-48 bg-gradient-to-br from-pink-100 to-purple-100 rounded-lg flex items-center justify-center"
-              >
-                <svg class="w-16 h-16 text-pink-500" fill="currentColor" viewBox="0 0 20 20">
+            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                fill-rule="evenodd"
+                d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-3xl font-bold text-gray-800">육아시설 찾기</h1>
+            <p class="text-gray-600">근처 육아시설을 찾고 예약하세요</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white/80 backdrop-blur-sm rounded-lg p-4 text-center">
+            <div class="text-2xl font-bold text-pink-500 mb-1">500+</div>
+            <div class="text-sm text-gray-600">등록된 시설</div>
+          </div>
+          <div class="bg-white/80 backdrop-blur-sm rounded-lg p-4 text-center">
+            <div class="text-2xl font-bold text-blue-500 mb-1">4.8</div>
+            <div class="text-sm text-gray-600">평균 평점</div>
+          </div>
+          <div class="bg-white/80 backdrop-blur-sm rounded-lg p-4 text-center">
+            <div class="text-2xl font-bold text-purple-500 mb-1">24시간</div>
+            <div class="text-sm text-gray-600">실시간 예약</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 검색 필터 -->
+    <div class="card p-8 mb-8">
+      <div class="flex items-center mb-6">
+        <svg class="w-5 h-5 text-pink-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+          <path
+            fill-rule="evenodd"
+            d="M3 3a1 1 0 011-1h12a1 1 0 011 1v3a1 1 0 01-.293.707L12 11.414V15a1 1 0 01-.293.707l-2 2A1 1 0 018 17v-5.586L3.293 6.707A1 1 0 013 6V3z"
+            clip-rule="evenodd"
+          />
+        </svg>
+        <h3 class="text-xl font-semibold text-gray-800">검색 조건</h3>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700 flex items-center">
+            <svg class="w-4 h-4 mr-1 text-pink-500" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                fill-rule="evenodd"
+                d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            지역
+          </label>
+          <select v-model="filters.location" class="input-field">
+            <option value="">전체 지역</option>
+            <option value="서울">서울</option>
+            <option value="부산">부산</option>
+            <option value="대구">대구</option>
+            <option value="인천">인천</option>
+            <option value="광주">광주</option>
+            <option value="대전">대전</option>
+            <option value="울산">울산</option>
+          </select>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700 flex items-center">
+            <svg class="w-4 h-4 mr-1 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                fill-rule="evenodd"
+                d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            시설 유형
+          </label>
+          <select v-model="filters.type" class="input-field">
+            <option value="">전체 유형</option>
+            <option value="어린이집">어린이집</option>
+            <option value="유치원">유치원</option>
+            <option value="놀이방">놀이방</option>
+            <option value="육아지원센터">육아지원센터</option>
+          </select>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700 flex items-center">
+            <svg class="w-4 h-4 mr-1 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+              />
+            </svg>
+            평점
+          </label>
+          <select v-model="filters.rating" class="input-field">
+            <option value="">전체 평점</option>
+            <option value="4.5">4.5점 이상</option>
+            <option value="4.0">4.0점 이상</option>
+            <option value="3.5">3.5점 이상</option>
+            <option value="3.0">3.0점 이상</option>
+          </select>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700 flex items-center">
+            <svg class="w-4 h-4 mr-1 text-purple-500" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            운영시간
+          </label>
+          <select v-model="filters.operatingHours" class="input-field">
+            <option value="">전체 시간</option>
+            <option value="full">종일반</option>
+            <option value="half">반일반</option>
+            <option value="extended">연장반</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex justify-end mt-6">
+        <button @click="resetFilters" class="btn-secondary mr-4">초기화</button>
+        <button @click="searchFacilities" class="btn-primary">검색</button>
+      </div>
+    </div>
+
+    <!-- 검색 결과 -->
+    <div class="mb-8">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-2xl font-bold text-gray-800">
+          검색 결과 ({{ filteredFacilities.length }}개)
+        </h3>
+        <div class="flex items-center space-x-4">
+          <select v-model="sortBy" class="input-field w-48">
+            <option value="rating">평점순</option>
+            <option value="distance">거리순</option>
+            <option value="name">이름순</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div
+          v-for="facility in filteredFacilities"
+          :key="facility.id"
+          class="card p-6 transform hover:scale-105 transition-all duration-200 cursor-pointer"
+          @click="showFacilityDetail(facility)"
+        >
+          <div class="relative mb-4">
+            <div
+              class="w-full h-48 bg-gradient-to-br from-pink-100 to-purple-100 rounded-lg flex items-center justify-center"
+            >
+              <svg class="w-16 h-16 text-pink-500" fill="currentColor" viewBox="0 0 20 20">
+                <path
+                  fill-rule="evenodd"
+                  d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </div>
+            <div
+              class="absolute top-2 right-2 bg-white rounded-full px-2 py-1 text-xs font-semibold text-pink-600"
+            >
+              {{ facility.type }}
+            </div>
+          </div>
+
+          <h4 class="text-xl font-semibold mb-2">{{ facility.name }}</h4>
+          <p class="text-gray-600 mb-3">{{ facility.address }}</p>
+
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center">
+              <div class="flex text-yellow-400">
+                <svg
+                  v-for="i in 5"
+                  :key="i"
+                  class="w-4 h-4"
+                  :class="i <= facility.rating ? 'text-yellow-400' : 'text-gray-300'"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
                   <path
-                    fill-rule="evenodd"
-                    d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
-                    clip-rule="evenodd"
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
                   />
                 </svg>
               </div>
-              <div
-                class="absolute top-2 right-2 bg-white rounded-full px-2 py-1 text-xs font-semibold text-pink-600"
-              >
-                {{ facility.type }}
-              </div>
+              <span class="ml-2 text-sm text-gray-600">{{ facility.rating }}/5</span>
             </div>
+            <span class="text-sm text-gray-500">{{ facility.distance }}km</span>
+          </div>
 
-            <h4 class="text-xl font-semibold mb-2">{{ facility.name }}</h4>
-            <p class="text-gray-600 mb-3">{{ facility.address }}</p>
-
-            <div class="flex items-center justify-between mb-4">
-              <div class="flex items-center">
-                <div class="flex text-yellow-400">
-                  <svg
-                    v-for="i in 5"
-                    :key="i"
-                    class="w-4 h-4"
-                    :class="i <= facility.rating ? 'text-yellow-400' : 'text-gray-300'"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
-                    />
-                  </svg>
-                </div>
-                <span class="ml-2 text-sm text-gray-600">{{ facility.rating }}/5</span>
-              </div>
-              <span class="text-sm text-gray-500">{{ facility.distance }}km</span>
-            </div>
-
-            <div class="flex items-center justify-between">
-              <span class="text-sm text-gray-500">{{ facility.operatingHours }}</span>
-              <button class="btn-primary text-sm px-4 py-2">예약하기</button>
-            </div>
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-gray-500">{{ facility.operatingHours }}</span>
+            <button class="btn-primary text-sm px-4 py-2">예약하기</button>
           </div>
         </div>
       </div>
+    </div>
     <!-- 시설 상세 모달 -->
     <div
       v-if="selectedFacility"

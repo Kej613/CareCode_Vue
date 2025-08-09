@@ -15,4 +15,4 @@ import AdminSidebar from '@/components/AdminSidebar.vue'
       </main>
     </div>
   </div>
-</template> 
+</template>
